@@ -1,0 +1,23 @@
+STATISTICAL TESTS (alpha = 0.05)
+
+Check normality (Shapiro) spend A p=0.185, B p=0.159; equal variance (Levene) p=0.700
+Levene across tiers p=0.176
+Tukey post-hoc: Tier 1 vs Tier 2 p=0.004; Tier 1 vs Tier 3 p=0.000; Tier 2 vs Tier 3 p=0.543
+Smallest expected count = 54.0 (should be 5 or more)
+Spearman check rho=0.19, p=2.423e-06
+Shapiro delivery days X p=0.0000, Y p=0.0000 (below 0.05 = not normal, so use Mann-Whitney)
+
+               test                                          question  statistic  p_text significant_at_5pct               effect_size
+       Welch t-test Do app A and app B users spend different amounts?     -0.748  0.4546                  NO          Cohen's d = 0.06
+      One-way ANOVA        Does spend differ across the 3 city tiers?      9.667 <0.0001                 YES        eta squared = 0.03
+         Chi-square       Is purchase (yes/no) linked to the channel?     21.127 <0.0001                 YES         Cramer's V = 0.19
+Pearson correlation          Do longer sessions go with higher spend?      0.198 <0.0001                 YES                  r = 0.20
+     Mann-Whitney U    Is delivery time different between warehouses?  30192.000 <0.0001                 YES P(X faster than Y) = 0.66
+
+- Welch t-test: Mean spend A Rs 1,543, B Rs 1,566. Difference could be chance.
+- One-way ANOVA: Means: Tier 1 Rs 1,626, Tier 2 Rs 1,515, Tier 3 Rs 1,471. At least one tier differs.
+- Chi-square: Purchase rate: Email 31.7%, Organic 39.4%, Social 18.3%. Channel and purchase are linked.
+- Pearson correlation: r = 0.20: a weak positive link. r squared = 0.04, so sessions explain about 4% of the variation in spend.
+- Mann-Whitney U: Median days: X 3.2, Y 4.2. Warehouse Y is slower.
+
+With 5 tests, a stricter cut-off (Bonferroni) is 0.010. Tests still significant: One-way ANOVA, Chi-square, Pearson correlation, Mann-Whitney U
